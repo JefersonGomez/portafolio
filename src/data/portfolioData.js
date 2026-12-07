@@ -7,7 +7,7 @@ export const personalInfo = {
   location: 'Heredia, Costa Rica',
   availability: { es: 'Disponible para trabajo local y remoto', en: 'Available for local and remote work' },
   email: 'jefersonbustamantegomez@gmail.com',
-  phone: '+506 6171 8236',
+  phone: '+506 6131 3324',
   contactLocation: { es: 'Costa Rica · remoto', en: 'Costa Rica · remote' },
   github: 'https://github.com/JefersonGomez',
   photo: '/foto-perfil/foto-perfil.jpg',

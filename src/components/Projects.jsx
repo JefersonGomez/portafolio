@@ -118,15 +118,17 @@ const Links = ({ project }) => {
         {t({ es: 'Sitio web', en: 'Website' })}
       </a>
     )}
-    <a
-      href={project.repo}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 rounded-lg border border-hairline-deep px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-300 ease-prospectus hover:border-cyan hover:text-cyan"
-    >
-      <FaGithub size={15} aria-hidden="true" />
-      {t({ es: 'Código', en: 'Code' })}
-    </a>
+    {project.repo && (
+      <a
+        href={project.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 rounded-lg border border-hairline-deep px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-300 ease-prospectus hover:border-cyan hover:text-cyan"
+      >
+        <FaGithub size={15} aria-hidden="true" />
+        {t({ es: 'Código', en: 'Code' })}
+      </a>
+    )}
   </div>
   );
 };
@@ -223,52 +225,31 @@ const Featured = ({ project, n, flip, onEnter }) => {
   );
 };
 
-const Wide = ({ project, n, onEnter }) => {
+/* Tarjeta de "más proyectos". `large` es para el nivel intermedio: dos por fila,
+   con título más grande y los puntos clave; las chicas van de a tres. */
+const Card = ({ project, n, onEnter, large = false }) => {
   const { t } = useLang();
   return (
-  <article data-project={project.id} onMouseEnter={onEnter} className="group grid items-center gap-8 rounded-2xl border border-hairline bg-surface/50 p-5 transition-colors duration-500 hover:border-hairline-deep sm:p-8 lg:grid-cols-12 lg:gap-12">
-    <div className="lg:col-span-5">
-      <BrowserFrame project={project} />
-    </div>
-    <div className="lg:col-span-7">
-      <div className="flex items-center gap-4">
-        <Index n={n} className="text-5xl" />
-        <div>
-          <p className="font-mono text-sm text-body">
-            <span className="text-cyan">{'// '}</span>
-            {t(project.tagline)}
-          </p>
-          <h3 className="mt-1 font-display text-[clamp(1.6rem,2.6vw,2.25rem)] font-bold uppercase leading-none text-ink">
-            {project.name}
-          </h3>
-        </div>
-      </div>
-      <p className="mt-5 max-w-[60ch] leading-relaxed text-body">{t(project.description)}</p>
-      <div className="mt-5">
-        <Stack items={project.stack} />
-      </div>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <Links project={project} />
-        <Meta project={project} />
-      </div>
-    </div>
-  </article>
-  );
-};
-
-const Card = ({ project, n, onEnter }) => {
-  const { t } = useLang();
-  return (
-  <article data-project={project.id} onMouseEnter={onEnter} className="group flex h-full flex-col rounded-2xl border border-hairline bg-surface/50 p-5 transition-colors duration-500 hover:border-hairline-deep sm:p-6">
+  <article
+    data-project={project.id}
+    onMouseEnter={onEnter}
+    className={`group flex h-full flex-col rounded-2xl border border-hairline bg-surface/50 transition-[border-color,transform] duration-500 ease-prospectus hover:-translate-y-1 hover:border-hairline-deep ${
+      large ? 'p-5 sm:p-7' : 'p-5 sm:p-6'
+    }`}
+  >
     <BrowserFrame project={project} />
     <div className="mt-6 flex items-center gap-3">
-      <Index n={n} className="text-4xl" />
-      <div>
-        <p className="font-mono text-xs text-body">
+      <Index n={n} className={large ? 'text-5xl' : 'text-4xl'} />
+      <div className="min-w-0">
+        <p className={`font-mono text-body ${large ? 'text-sm' : 'text-xs'}`}>
           <span className="text-cyan">{'// '}</span>
           {t(project.tagline)}
         </p>
-        <h3 className="mt-1 font-display text-2xl font-bold uppercase leading-none text-ink">
+        <h3
+          className={`mt-1 font-display font-bold uppercase leading-none text-ink ${
+            large ? 'text-[clamp(1.6rem,2.4vw,2.1rem)]' : 'text-2xl'
+          }`}
+        >
           {project.name}
         </h3>
       </div>
@@ -279,10 +260,20 @@ const Card = ({ project, n, onEnter }) => {
         {t(project.award)}
       </p>
     )}
-    <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-body">{t(project.description)}</p>
-    <div className="mt-5">
-      <Stack items={project.stack} />
-    </div>
+    <p className={`mt-4 leading-relaxed text-body ${large ? '' : 'text-[0.9375rem]'}`}>{t(project.description)}</p>
+    {large && project.highlights && (
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        {project.highlights.map((h) => (
+          <li key={t(h)} className="flex items-center gap-2 text-[0.9375rem] text-ink">
+            <span className="font-mono text-cyan" aria-hidden="true">→</span>
+            {t(h)}
+          </li>
+        ))}
+      </ul>
+    )}
+    {/* El espacio libre va antes del stack, así los botones quedan alineados entre tarjetas */}
+    <div className="mt-5 flex-1" />
+    <Stack items={project.stack} />
     <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
       <Links project={project} />
       <Meta project={project} />
@@ -343,8 +334,8 @@ const Projects = () => {
           </div>
           <p className="max-w-[42ch] text-lg leading-relaxed text-body">
             {t({
-              es: 'Todo el código está abierto. Cada uno resuelve un problema distinto y el stack se eligió por el problema, no por costumbre.',
-              en: 'All the code is open. Each one solves a different problem, and the stack was chosen for the problem, not out of habit.',
+              es: 'Todos tienen demo en vivo y casi todos, el código abierto. Cada uno resuelve un problema distinto y el stack se eligió por el problema, no por costumbre.',
+              en: 'They all have a live demo, and nearly all are open source. Each one solves a different problem, and the stack was chosen for the problem, not out of habit.',
             })}
           </p>
         </div>
@@ -363,9 +354,11 @@ const Projects = () => {
         </div>
 
         <div className="mt-10 flex flex-col gap-6">
-          {mid.map((p) => (
-            <Wide key={p.id} project={p} n={p.n} onEnter={enter(p.id)} />
-          ))}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {mid.map((p) => (
+              <Card key={p.id} project={p} n={p.n} onEnter={enter(p.id)} large />
+            ))}
+          </div>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {minor.map((p, i) => (
               <div

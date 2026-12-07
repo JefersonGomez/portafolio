@@ -10,9 +10,9 @@ export const personalInfo = {
   phone: '+506 6171 8236',
   contactLocation: { es: 'Costa Rica · remoto', en: 'Costa Rica · remote' },
   github: 'https://github.com/JefersonGomez',
-  photo: '/foto-perfil/foto1.jpg',
-  photoWidth: 1254,
-  photoHeight: 857,
+  photo: '/foto-perfil/foto-perfil.jpg',
+  photoWidth: 1040,
+  photoHeight: 1040,
   linkedin: 'https://www.linkedin.com/in/jefersonbustamantegomez/',
   // CV en el idioma activo del sitio
   cv: { es: '/cv/CV_Jeferson_Bustamante_ES.pdf', en: '/cv/CV_Jeferson_Bustamante_EN.pdf' },
@@ -178,6 +178,36 @@ export const projects = [
     },
   },
   {
+    id: 'vigia',
+    buddy: {
+      es: 'Ni el servidor puede leer tus contraseñas 🔐',
+      en: 'Not even the server can read your passwords 🔐',
+    },
+    tier: 'mid',
+    name: 'Vigía',
+    tagline: { es: 'Gestor de contraseñas cifrado', en: 'Encrypted password manager' },
+    url: 'https://gestor-contrasenas-theta.vercel.app/',
+    year: '2026',
+    lastCommit: { es: 'diciembre 2026', en: 'December 2026' },
+    description: {
+      es: 'Las contraseñas se cifran en tu dispositivo antes de salir de él: al servidor solo llega texto que no puede descifrar. La contraseña maestra pasa por Argon2id y cada entrada se sella por separado con XChaCha20-Poly1305. Avisa de contraseñas débiles o repetidas y se instala como app.',
+      en: 'Passwords are encrypted on your device before they leave it: the server only receives text it cannot decrypt. The master password goes through Argon2id and each entry is sealed separately with XChaCha20-Poly1305. It flags weak or reused passwords and installs as an app.',
+    },
+    highlights: [
+      { es: 'Cifrado en el dispositivo', en: 'On-device encryption' },
+      { es: 'Dos pasos obligatorios', en: 'Mandatory two-step sign-in' },
+      { es: 'Instalable (PWA)', en: 'Installable (PWA)' },
+    ],
+    stack: ['Astro', 'React', 'Argon2id', 'XChaCha20-Poly1305', 'PWA', 'Vercel'],
+    figure: '/proyectos/Vigia.png',
+    figureWidth: 1226,
+    figureHeight: 827,
+    figureAlt: {
+      es: 'Inicio de sesión de Vigía: un radar que vigila la bóveda junto al formulario de la contraseña maestra.',
+      en: 'Vigía sign-in: a radar watching over the vault next to the master-password form.',
+    },
+  },
+  {
     id: 'techrag',
     buddy: {
       es: 'Le preguntas a un repo y te responde con la fuente 🤓',
@@ -195,6 +225,11 @@ export const projects = [
       es: 'Sistema RAG para entender bases de código y documentación técnica. Ingesta un repositorio, lo parte en fragmentos con metadatos, los indexa como embeddings y responde preguntas con el contexto que recupera.',
       en: 'RAG system for understanding codebases and technical docs. It ingests a repository, splits it into chunks with metadata, indexes them as embeddings and answers questions with the context it retrieves.',
     },
+    highlights: [
+      { es: 'Cita archivo y líneas', en: 'Cites file and lines' },
+      { es: 'Embeddings en pgvector', en: 'Embeddings in pgvector' },
+      { es: 'Ingesta de repos', en: 'Repository ingestion' },
+    ],
     stack: ['TypeScript', 'LangChain', 'pgvector', 'Hugging Face', 'Groq', 'Redis', 'Prisma'],
     figure: '/proyectos/RAG.png',
     figureWidth: 1200,

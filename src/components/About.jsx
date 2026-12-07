@@ -38,7 +38,7 @@ const About = () => {
                 alt={`${t({ es: 'Retrato de', en: 'Portrait of' })} ${personalInfo.name}`}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full scale-[1.35] object-cover object-[50%_32%] transition-transform duration-700 ease-prospectus hover:scale-[1.42]"
+                className="h-full w-full object-cover transition-transform duration-700 ease-prospectus hover:scale-105"
               />
             </div>
 
